@@ -40,5 +40,7 @@ embeddings=OllamaEmbeddings(model=EMBED_MODEL)
 vectors=embeddings.embed_documents(text)
 
 if not qdr.collection_exists(collection_name=COLLECTION):
-    qdr.create_collection(collection_name=COLLECTION)
+    qdr.create_collection(
+        collection_name=COLLECTION
+        )
     
