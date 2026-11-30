@@ -9,14 +9,22 @@ load_dotenv()
 
 CHUNK_SIZE= 400
 CHUNK_OVERLAP=100
-DIM=1
+DIM=768
 LLM="openai/gpt-oss-20b"
 EMBED_MODEL= "nomic-embed-text:latest"
 QDRANT_URL=os.getenv("QDRNT_URL")
 QDRANT_API=os.getenv("QDRANT_API_KEY")
+COLLECTION="hybrid_prac_1"
 
 loader=PyMuPDFLoader(r"C:\Users\riddh\OneDrive\Desktop\RV\practice_Repo\Caterers_Poonam.pdf")
 doc=loader.load()
+
+llm=ChatGroq(model=LLM)
+
+qdr=QdrantClient(
+    url= QDRANT_URL,
+    api=QDRANT_API
+)
 
 splitter=RecursiveCharacterTextSplitter(
     chunk_size=CHUNK_SIZE,
@@ -30,4 +38,7 @@ for chunk in chunks:
 
 embeddings=OllamaEmbeddings(model=EMBED_MODEL)
 vectors=embeddings.embed_documents(text)
-print(len(vectors[0]))
+
+if not qdr.collection_exists(collection_name=COLLECTION):
+    qdr.create_collection(collection_name=COLLECTION)
+    
