@@ -41,6 +41,15 @@ vectors=embeddings.embed_documents(text)
 
 if not qdr.collection_exists(collection_name=COLLECTION):
     qdr.create_collection(
-        collection_name=COLLECTION
-        )
+        collection_name=COLLECTION,
+        vectors_config={
+            "dense":models.VectorParams(
+            size=DIM,
+            distance=models.Distance.COSINE)
+        },
+        sparse_vectors_config={
+            "bm25":models.SparseVectorParams(
+            modifier=models.Modifier.IDF)
+        }
+    )
     
