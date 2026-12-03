@@ -52,4 +52,18 @@ if not qdr.collection_exists(collection_name=COLLECTION):
             modifier=models.Modifier.IDF)
         }
     )
-    
+
+points=[]
+
+for i , vect in enumerate(vectors):
+    payld={**chunks[i].metadata,
+           "text":text[i]}
+    point=models.PointStruct(
+        id=i,
+        vector={
+            "dense":vect,
+            "bm25":models.Document(text=text[i],model="Qdrant/bm25")
+        },
+        payload=payld
+    )
+    points.append(point)
