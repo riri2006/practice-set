@@ -67,3 +67,4 @@ for i , vect in enumerate(vectors):
         payload=payld
     )
     points.append(point)
+qdr.upsert(collection_name=COLLECTION,points=points)
